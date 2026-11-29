@@ -177,6 +177,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "24.22.3"
+      # The copy of the bootstrap and the pin are checked against the canonical
+      # files of the pinned tag before dependencies or repository code run.
+      - uses: j5ik2o/ci/actions/aislop-bootstrap-verify@aislop-check-v8
       - run: npm ci
       - run: npm run check:aislop
       - run: npm run test:aislop
